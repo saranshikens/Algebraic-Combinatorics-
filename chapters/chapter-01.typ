@@ -1,4 +1,4 @@
-#import "../templates/blocks.typ": exercise, solution, theorem, lemma, definition, proof, remark
+#import "../templates/blocks.typ": exercise, solution
 
 #exercise[
     Find a combinatorial proof of Corollary 1.6, i.e., show that the
