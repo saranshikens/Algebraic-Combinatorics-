@@ -1,0 +1,531 @@
+#import "../templates/blocks.typ": exercise, solution
+#let boxed(..args) = box(stroke: 0.6pt, inset: 3pt)[#args.pos().join[, ]]
+
+#exercise[
+    Let $R$ be a domain.
+    (a) If $F,G$ are forms of degrees $r,s$, respectively,
+    in $R[X_1,...,X_n]$, show that $F G$ is a form
+    of degree $r+s$.
+    (b) Show that any factor of a form in
+    $R[X_1,...,X_n]$ is also a form.
+]
+
+#solution[
+    == (a) Product of two forms
+    Let $F$ and $G$ be forms of degrees $r$ and $s$,
+    respectively.
+    By homogeneity, we have
+    $
+    F(t X_1,...,t X_n) = t^r F(X_1,...,X_n)
+    $
+    and
+    $
+    G(t X_1,...,t X_n) = t^s G(X_1,...,X_n).
+    $
+    Therefore,
+    $
+    std.align(
+    (F G)(t X_1,...,t X_n)
+    &= F(t X_1,...,t X_n) G(t X_1,...,t X_n) \
+    &= t^r F(X_1,...,X_n) t^s G(X_1,...,X_n) \
+    &= t^(r+s) (F G)(X_1,...,X_n).
+    )
+    $
+    Hence $F G$ is homogeneous of degree $r+s$.
+    Thus $F G$ is a form of degree $r+s$.
+
+    == (b) Any factor of a form is also a form
+    Let $H$ be a form of degree $d$ and suppose
+    $
+    H = F G,
+    $
+    where $F,G in R[X_1,...,X_n]$ are nonzero.
+    Write the homogeneous decompositions
+    $
+    F = F_0 + F_1 + ... + F_m
+    $
+    and
+    $
+    G = G_0 + G_1 + ... + G_k,
+    $
+    where $F_i$ and $G_j$ are homogeneous of degrees
+    $i$ and $j$, respectively.
+    Let $a$ and $b$ be the smallest and largest indices
+    for which $F_a != 0$ and $F_b != 0$, respectively.
+    Similarly, let $c$ and $e$ be the smallest and largest
+    indices for which $G_c != 0$ and $G_e != 0$.
+    The lowest-degree nonzero homogeneous component of
+    $F G$ is $F_a G_c$, of degree $a+c$.
+    Since $R$ is a domain, $F_a G_c != 0$.
+    Similarly, the highest-degree nonzero homogeneous
+    component of $F G$ is $F_b G_e$, of degree $b+e$,
+    and it is nonzero because $R$ is a domain.
+    Since $H=F G$ is homogeneous of degree $d$, both
+    components must have degree $d$. Hence
+    $
+    a+c = b+e = d.
+    $
+    Consequently,
+    $
+    (b-a) + (e-c) = 0.
+    $
+    But $b-a >= 0$ and $e-c >= 0$. Therefore,
+    $
+    a=b quad "and" quad c=e.
+    $
+    Thus $F$ and $G$ each have exactly one nonzero
+    homogeneous component. Hence both are homogeneous.
+    Therefore, every nonzero factor of a form is itself
+    a form.
+]
+
+
+#exercise[
+    Let $R$ be a UFD and $K$ the quotient field of $R$.
+    Show that every element $z$ of $K$ may be written
+    $
+    z = a/b,
+    $
+    where $a,b in R$ have no common factors;
+    this representative is unique up to units of $R$.
+]
+
+#solution[
+    == 1. Existence
+    Since $K$ is the quotient field of $R$, every element
+    $z in K$ can be expressed as
+    $
+    z = c/d,
+    $
+    where $c,d in R$ and $d != 0$.
+    Since $R$ is a UFD, we can factorise $c$ and $d$
+    into irreducible elements:
+    $
+    c = u p_1^(alpha_1) ... p_n^(alpha_n),
+    $
+    $
+    d = v p_1^(beta_1) ... p_n^(beta_n),
+    $
+    where $u,v in R^times$ are units and the $p_i$
+    are pairwise nonassociate irreducible elements.
+    Some exponents may be zero.
+    Let
+    $
+    gamma_i = min(alpha_i,beta_i).
+    $
+    Define
+    $
+    a = u product_(i=1)^n p_i^(alpha_i-gamma_i),
+    $
+    $
+    b = v product_(i=1)^n p_i^(beta_i-gamma_i).
+    $
+    Then
+    $
+    z = c/d = a/b.
+    $
+    For every $i$, at least one of
+    $
+    alpha_i-gamma_i quad "and" quad beta_i-gamma_i
+    $
+    is zero.
+    Thus no irreducible element divides both $a$ and $b$.
+    Hence $a$ and $b$ have no common nonunit factors.
+    Therefore, every element of $K$ has a representation
+    of the required form.
+
+    == 2. Uniqueness up to units
+    Suppose that
+    $
+    z = a/b = a'/b',
+    $
+    where $a,b,a',b' in R$, with $b,b' != 0$,
+    and both pairs have no common nonunit factors.
+    Cross-multiplying gives
+    $
+    a b' = a' b.
+    $
+    Since $R$ is a UFD, every irreducible element is prime.
+    Let $p$ be any irreducible factor of $a$,
+    with multiplicity $m$.
+    Since $a$ and $b$ have no common factors,
+    $
+    p ∤ b.
+    $
+    From $a b' = a' b$, we know that
+    $
+    p^m | a' b.
+    $
+    Because $p$ is prime and $p$ does not divide $b$,
+    it follows that
+    $
+    p^m | a'.
+    $
+    Thus every irreducible factor of $a$, with its
+    multiplicity, divides $a'$. Hence
+    $
+    a | a'.
+    $
+    By the same argument, interchanging the primed and
+    unprimed pairs, we obtain
+    $
+    a' | a.
+    $
+    Therefore, $a$ and $a'$ are associates. Hence there
+    exists a unit $u in R^times$ such that
+    $
+    a' = u a.
+    $
+    Substituting into $a b' = a' b$, we get
+    $
+    a b' = u a b.
+    $
+    Since $R$ is a domain and $a != 0$, cancellation gives
+    $
+    b' = u b.
+    $
+    Thus
+    $
+    boxed(a' = u a quad "and" quad b' = u b)
+    $
+    for some unit $u in R^times$.
+]
+
+
+#exercise[
+    Let $R$ be a PID. Let $P$ be a nonzero, proper,
+    prime ideal in $R$.
+    (a) Show that $P$ is generated by an irreducible element.
+    (b) Show that $P$ is maximal.
+]
+
+#solution[
+    == (a) Show that $P$ is generated by an irreducible element
+    Since $R$ is a PID, every ideal is principal.
+    Therefore, we can write
+    $
+    P = (t)
+    $
+    for some $t in R$.
+    Since $P$ is nonzero, $t != 0$. We show that $t$
+    is irreducible.
+    Suppose
+    $
+    t = a b
+    $
+    for some $a,b in R$.
+    Since $t in P$ and $P$ is a prime ideal, we have
+    $
+    a in P quad "or" quad b in P.
+    $
+    Without loss of generality, suppose $a in P = (t)$.
+    Then there exists $u in R$ such that
+    $
+    a = t u.
+    $
+    Consequently,
+    $
+    t = a b = t u b.
+    $
+    Since $R$ is a domain and $t != 0$, cancellation
+    gives
+    $
+    1 = u b.
+    $
+    Therefore, $b$ is a unit.
+    Hence whenever $t = a b$, at least one of $a,b$
+    is a unit.
+    Also, $t$ is not a unit because $P$ is proper.
+    Thus $t$ is irreducible.
+
+    == (b) Show that $P$ is maximal
+    From part (a), we know that
+    $
+    P = (t),
+    $
+    where $t$ is irreducible.
+    Suppose
+    $
+    P subset.eq I subset.eq R.
+    $
+    Since $R$ is a PID, there exists $u in R$ such that
+    $
+    I = (u).
+    $
+    Since $(t) subset.eq (u)$, we have $t in (u)$.
+    Hence there exists $a in R$ such that
+    $
+    t = a u.
+    $
+    Since $t$ is irreducible, either $a$ or $u$
+    must be a unit.
+    *Case 1.* Suppose $a$ is a unit.
+    Then $a$ is invertible, so $t$ and $u$ are associates.
+    Consequently,
+    $
+    (u) = (t) = P.
+    $
+    *Case 2.* Suppose $u$ is a unit.
+    Then
+    $
+    (u) = R.
+    $
+    Therefore, in either case,
+    $
+    I = P quad "or" quad I = R.
+    $
+]
+
+
+#exercise[
+    Let $k$ be an infinite field and
+    $F in k[X_1,...,X_n]$.
+    Suppose that
+    $
+    F(a_1,...,a_n) = 0
+    $
+    for all $a_1,...,a_n in k$.
+    Show that $F = 0$.
+]
+
+#solution[
+    We proceed by induction on $n$.
+    == Base case: $n = 1$
+    Let $F in k[X_1]$ and suppose
+    $
+    F(a_1) = 0 quad forall a_1 in k.
+    $
+    Since $k$ is an infinite field, a nonzero polynomial
+    over $k$ can have only finitely many roots.
+    But $F$ vanishes at every element of $k$.
+    Hence
+    $
+    F = 0.
+    $
+
+    == Inductive hypothesis
+    Assume that the statement holds for polynomials
+    in $n-1$ variables.
+
+    == Inductive step
+    Let $F in k[X_1,...,X_n]$ satisfy
+    $
+    F(a_1,...,a_n) = 0
+    $
+    for all $a_1,...,a_n in k$.
+    Write $F$ as a polynomial in $X_n$:
+    $
+    F = sum_(i=0)^m F_i X_n^i,
+    $
+    where
+    $
+    F_i in k[X_1,...,X_(n-1)].
+    $
+    Fix arbitrary $a_1,...,a_(n-1) in k$.
+    Then
+    $
+    F(a_1,...,a_(n-1),X_n)
+    =
+    sum_(i=0)^m
+    F_i(a_1,...,a_(n-1)) X_n^i.
+    $
+    By our assumption, this polynomial vanishes
+    for every $X_n in k$.
+    Since $k$ is infinite, a polynomial in $X_n$
+    that vanishes at every element of $k$ must be
+    the zero polynomial.
+    Consequently, all its coefficients must vanish:
+    $
+    F_i(a_1,...,a_(n-1)) = 0
+    $
+    for every $i = 0,...,m$.
+    Since $a_1,...,a_(n-1)$ were arbitrary, we have
+    $
+    F_i(a_1,...,a_(n-1)) = 0
+    $
+    for all $a_1,...,a_(n-1) in k$.
+    By the induction hypothesis,
+    $
+    F_i = 0
+    $
+    for every $i = 0,...,m$.
+    Therefore,
+    $
+    F = sum_(i=0)^m F_i X_n^i = 0.
+    $
+]
+
+
+#exercise[
+    Let $k$ be any field. Show that there are an
+    infinite number of irreducible monic polynomials
+    in $k[X]$.
+]
+
+#solution[
+    We argue by contradiction.
+    Suppose that there are only finitely many monic
+    irreducible polynomials in $k[X]$.
+    Let them be
+    $
+    F_1,F_2,...,F_n.
+    $
+    Consider the polynomial
+    $
+    F = F_1 F_2 ... F_n + 1.
+    $
+    Since each $F_i$ is monic, their product is monic.
+    Thus $F$ is a nonconstant polynomial.
+    By the existence of irreducible factorisation in
+    $k[X]$, the polynomial $F$ has an irreducible factor
+    $G$.
+    Since $k$ is a field, we can multiply $G$ by a
+    suitable nonzero constant to make it monic.
+    By our assumption, every monic irreducible polynomial
+    is among $F_1,F_2,...,F_n$.
+    Hence
+    $
+    G = F_i
+    $
+    for some $i$.
+    Consequently,
+    $
+    F_i | F.
+    $
+    But by construction,
+    $
+    F = F_1 F_2 ... F_n + 1.
+    $
+    Since $F_i$ divides $F_1 F_2 ... F_n$, it follows that
+    $
+    F_i | 1.
+    $
+    This is impossible because $F_i$ is a nonconstant
+    polynomial.
+    We have obtained a contradiction.
+]
+
+
+#exercise[
+    Show that any algebraically closed field is infinite.
+]
+
+#solution[
+    We prove the contrapositive of the given statement.
+    Let $k$ be a field. Suppose $k$ is finite and $k = {0, a_1, a_2, .., a_n}$.
+    No $a_i$ is zero. Then note that the polynomial $X(X-a_1)dots (X-a_n)+a_1$ has no roots in $k$. 
+    Hence $k$ is not algebraically closed. 
+]
+
+
+#exercise[
+    Let $k$ be a field, $F in k[X_1,...,X_n]$,
+    and $a_1,...,a_n in k$.
+
+    (a) Show that
+    $
+    F = sum_(bold(i)) lambda(bold(i))
+    (X_1-a_1)^(i_1)...(X_n-a_n)^(i_n),
+    $
+    where $lambda(bold(i)) in k$.
+
+    (b) If $F(a_1,...,a_n)=0$, show that
+    $
+    F = sum_(i=1)^n (X_i-a_i)G_i
+    $
+    for some (not necessarily unique)
+    $G_i in k[X_1,...,X_n]$.
+]
+
+#solution[
+    == (a) Expansion in powers of $X_i-a_i$
+
+    Since $a_i in k$, we can write
+    $
+    X_i = (X_i-a_i)+a_i.
+    $
+    Consider the change of variables
+    $
+    Y_i = X_i-a_i, quad i=1,...,n.
+    $
+    Then
+    $
+    X_i = Y_i+a_i.
+    $
+    Since $F in k[X_1,...,X_n]$, substituting
+    $X_i=Y_i+a_i$ gives a polynomial
+    $
+    H(Y_1,...,Y_n)
+    = F(Y_1+a_1,...,Y_n+a_n)
+    $
+    in $k[Y_1,...,Y_n]$.
+    Every polynomial in $k[Y_1,...,Y_n]$ can be
+    expressed as a finite sum of monomials. Thus
+    $
+    H(Y_1,...,Y_n)
+    = sum_(bold(i)) lambda(bold(i))
+    Y_1^(i_1)...Y_n^(i_n),
+    $
+    where $lambda(bold(i)) in k$.
+    Substituting $Y_i=X_i-a_i$, we obtain
+    $
+    boxed(
+    F = sum_(bold(i)) lambda(bold(i))
+    (X_1-a_1)^(i_1)...(X_n-a_n)^(i_n)
+    )
+    $
+
+    == (b) Expressing $F$ as a sum of multiples of $X_i-a_i$
+
+    From part (a), we can write
+    $
+    F = sum_(bold(i)) lambda(bold(i))
+    (X_1-a_1)^(i_1)...(X_n-a_n)^(i_n).
+    $
+    Now substitute $X_1=a_1,...,X_n=a_n$.
+    Every term vanishes except the term corresponding to
+    $bold(i)=(0,...,0)$.
+    Therefore,
+    $
+    F(a_1,...,a_n) = lambda(0,...,0).
+    $
+    By hypothesis,
+    $
+    F(a_1,...,a_n)=0.
+    $
+    Hence,
+    $
+    lambda(0,...,0)=0.
+    $
+    Thus the constant term in our expansion is zero.
+    Consequently,
+    $
+    F =
+    sum_(bold(i) != (0,...,0))
+    lambda(bold(i))
+    (X_1-a_1)^(i_1)...(X_n-a_n)^(i_n).
+    $
+    For every multi-index
+    $bold(i) != (0,...,0)$, at least one $i_j$
+    is positive.
+    Choose the smallest such $j$. Then
+    $
+    (X_1-a_1)^(i_1)...(X_n-a_n)^(i_n)
+    $
+    can be written as
+    $
+    (X_j-a_j)
+    (X_1-a_1)^(i_1)... 
+    (X_j-a_j)^(i_j-1)...
+    (X_n-a_n)^(i_n).
+    $
+    Grouping the terms according to the chosen index $j$,
+    we obtain
+    $
+    F = sum_(j=1)^n (X_j-a_j)G_j,
+    $
+    where each
+    $
+    G_j in k[X_1,...,X_n].
+    $
+]
